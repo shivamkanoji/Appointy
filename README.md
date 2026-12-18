@@ -141,13 +141,6 @@ Start the admin application using its development script.
 
 Never commit `.env` files or expose API secrets.
 
-## Original Project Attribution
-
-This repository is adapted from the original Appointy project created by **Harshit Singh**.
-
-Original repository: https://github.com/harshitsingh4321/Appointy
-
-This repository is maintained by Shivam Kumar. Setup, local configuration, documentation and subsequent modifications are tracked separately from the original implementation.
 
 ## Developer
 
