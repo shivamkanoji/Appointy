@@ -1,168 +1,162 @@
-# Appointy - Doctor Appointment Web App
+# Appointy – Doctor Appointment Management System
 
-**Appinty** is a full-stack web application designed to make healthcare more accessible by simplifying the process of booking doctor appointments. It offers three levels of login: **Patient**, **Doctor**, and **Admin**, each with distinct features tailored to their roles. The app integrates **online payment gateways (Stripe and Razorpay)** to facilitate seamless and secure payments. Built using the **MERN stack** (MongoDB, Express.js, React.js, and Node.js), Appointy provides an efficient, user-friendly experience for both patients and healthcare providers.
+A full-stack MERN web application that simplifies doctor appointment booking and management through dedicated Patient, Doctor, and Admin portals.
 
-## 🛠️ Tech Stack
+## Overview
 
-- **Frontend**: React.js
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB
-- **Payment Gateways**: Razorpay
-- **Authentication**: JSON Web Token (JWT)
+Appointy provides a centralized platform where patients can explore doctors, book appointments, manage their profiles, and make online payments. Doctors can manage their appointments and profiles, while administrators can manage doctors and monitor platform activity.
 
-## 🔑 Key Features
+## Tech Stack
 
-### 1. Three-Level Authentication
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| API Requests | Axios |
+| Image Storage | Cloudinary |
+| Payments | Razorpay |
+| Development | Vite, Nodemon |
 
-- **Patient Login**: 
-  - Patients can sign up, log in, and book appointments with doctors.
-  - Manage appointments (view, cancel, or reschedule).
-  - Secure online payment options available (cash, Stripe, Razorpay).
-  - User profile with editable information (name, email, address, gender, birthday, profile picture).
+## Key Features
 
-- **Doctor Login**:
-  - Doctors can log in and manage appointments.
-  - Dashboard displays earnings, number of patients, number of appointments, and latest bookings.
-  - Update profile details (description, fees, address, availability status).
-  - View appointment details (patient info, payment mode, appointment status).
+### Patient Portal
+- User registration and login.
+- Browse doctors and filter by speciality.
+- View doctor profiles and availability.
+- Book appointments by selecting date and time.
+- View and cancel appointments.
+- Update personal profile and profile picture.
+- Razorpay online payment integration.
 
-- **Admin Login**:
-  - Admins can create and manage doctor profiles.
-  - Dashboard with analytics: total doctors, total appointments, total patients, and recent bookings.
-  - Add new doctors (image, specialty, degree, experience, address, fees, etc.).
-  - View and manage all appointments (cancel or mark as completed).
+### Doctor Portal
+- Secure doctor login.
+- View scheduled appointments.
+- Cancel or complete appointments.
+- Dashboard displaying appointment and patient statistics.
+- Manage profile, consultation fees, address and availability.
 
-## 🏠 Home Page
+### Admin Portal
+- Admin authentication.
+- Add new doctor profiles.
+- View registered doctors.
+- Manage doctor availability.
+- View and cancel appointments.
+- Dashboard displaying doctors, patients and appointment statistics.
 
-- Features a user-friendly layout where users can:
-  - **Search for doctors** based on specialties.
-  - **View top doctors** and their profiles.
-  - Explore additional sections: About Us, Delivery Information, Privacy Policy, and Get in Touch.
-- **Footer** includes navigation links: Home, About Us, Delivery Info, Privacy Policy, Contact Us.
+## Project Structure
 
-## 🩺 All Doctors Page
-
-- Lists all available doctors.
-- Users can **filter doctors by specialty**.
-- Clicking on a doctor's profile redirects to the **Doctor Appointment Page**.
-
-## 📄 About Page
-
-- Provides information about **Appointy’s vision** and mission.
-- **Why Choose Us** section highlights:
-  - **Efficiency**: Streamlined appointment process.
-  - **Convenience**: Online booking and payment.
-  - **Personalization**: Tailored experience based on user preferences.
-- Footer section with additional links.
-
-## 📞 Contact Page
-
-- Contains **office address** and contact details.
-- Section to explore job opportunities.
-- Footer navigation links.
-
-## 📅 Doctor Appointment Page
-
-- Displays detailed information about the selected doctor:
-  - **Profile picture, qualification, experience**, and a brief description.
-  - **Appointment booking form**: Choose date, time, and payment method.
-  - Online payment options: **Cash, Stripe, or Razorpay**.
-  - **Related doctors** section at the bottom.
-- Users need to **create an account or log in** before booking an appointment.
-
-## 👤 User Profile
-
-- Accessible after login.
-- Users can view and edit their profile:
-  - **Upload profile picture**.
-  - Update **name, email, address, gender, and birthday**.
-- View list of upcoming and past appointments.
-- **Logout** option available.
-
-## 🗄️ Admin Panel
-
-- **Dashboard**:
-  - Displays statistics: **Number of doctors**, **appointments**, **patients**, and **latest bookings**.
-  - Option to **cancel bookings** if needed.
-- **Add Doctor**:
-  - Form to add a new doctor profile (image, specialty, email, password, degree, address, experience, fees, description).
-- **Doctor List**:
-  - View all registered doctors with options to edit or delete profiles.
-- **Appointments**:
-  - List of all appointments including patient name, age, date, time, doctor name, fees.
-  - Admin actions: **Cancel** or **Mark as Completed**.
-
-## 🩺 Doctor Dashboard
-
-- **Earnings Overview**:
-  - Total earnings from completed appointments.
-- **Appointments List**:
-  - View detailed list of patient appointments (name, age, date, time, payment mode, status).
-  - Actions: **Mark appointment as completed** or **Cancel appointment**.
-- **Profile Management**:
-  - Doctors can update their **profile information**, including description, fees, address, and availability status.
-
-## 💳 Payment Integration
-
-- Supports multiple payment methods:
-  - **Cash Payment**
-  - **Razorpay Integration**
-- Ensures a secure and smooth payment experience for users.
-
-## 🌐 Project Setup
-
-To set up and run this project locally:
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/your-username/appointy.git
-   cd appointy
-   ```
-
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   cd client
-   npm install
-   ```
-
-3. **Environment Variables**:
-   - Create a `.env` file in the root directory and add the following:
-     ```env
-     MONGO_URI=your_mongodb_connection_string
-     JWT_SECRET=your_jwt_secret
-     STRIPE_API_KEY=your_stripe_api_key
-     RAZORPAY_API_KEY=your_razorpay_api_key
-     ```
-
-4. **Run the Application**:
-   ```bash
-   npm run dev
-   ```
-
-## 📦 Folder Structure
-
-```plaintext
-appointy/
-├── client/          # Frontend (React.js)
-├── server/          # Backend (Node.js, Express.js)
-├── models/          # MongoDB Schemas
-├── controllers/     # API Controllers
-├── routes/          # API Routes
-├── middleware/      # Authentication and Error Handling
-├── config/          # Configuration Files
-├── utils/           # Utility Functions
-├── public/          # Static Files
-└── .env             # Environment Variables
+```text
+Appointy/
+├── admin/          # Admin and doctor dashboard
+├── backend/        # Express.js REST API
+├── frontend/       # Patient-facing React application
+└── README.md
 ```
 
-## 🤝 Contributing
+## Installation and Setup
 
-We welcome contributions! Please feel free to submit issues, fork the repository, and open pull requests.
+### 1. Clone the repository
 
+```bash
+git clone https://github.com/shivamkanoji/Appointy.git
+cd Appointy
+```
 
-## 🌟 Acknowledgements
+### 2. Backend setup
 
-- Thanks to the developers and contributors of MongoDB, Express.js, React.js, Node.js, Stripe, and Razorpay for their fantastic tools and libraries.
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the backend directory:
+
+```env
+PORT=4000
+MONGODB_URI=mongodb://127.0.0.1:27017
+JWT_SECRET=your_jwt_secret
+
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_admin_password
+
+CURRENCY=INR
+
+RAZORPAY_KEY_ID=your_razorpay_key
+RAZORPAY_KEY_SECRET=your_razorpay_secret
+
+CLOUDINARY_NAME=your_cloudinary_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_SECRET_KEY=your_cloudinary_secret
+```
+
+Start the backend:
+
+```bash
+npm run server
+```
+
+### 3. Patient frontend setup
+
+```bash
+cd frontend
+npm install
+```
+
+Create `frontend/.env`:
+
+```env
+VITE_BACKEND_URL=http://localhost:4000
+VITE_RAZORPAY_KEY_ID=your_razorpay_key
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+### 4. Admin frontend setup
+
+```bash
+cd admin
+npm install
+```
+
+Create `admin/.env`:
+
+```env
+VITE_BACKEND_URL=http://localhost:4000
+```
+
+Start the admin application using its development script.
+
+## Environment Requirements
+
+- Node.js and npm
+- MongoDB
+- Razorpay test credentials for online payment testing
+- Cloudinary account for image uploads
+
+Never commit `.env` files or expose API secrets.
+
+## Original Project Attribution
+
+This repository is adapted from the original Appointy project created by **Harshit Singh**.
+
+Original repository: https://github.com/harshitsingh4321/Appointy
+
+This repository is maintained by Shivam Kumar. Setup, local configuration, documentation and subsequent modifications are tracked separately from the original implementation.
+
+## Developer
+
+**Shivam Kumar**  
+B.Tech – Computer Science and Engineering  
+Maulana Azad National Institute of Technology (MANIT), Bhopal
+
+GitHub: https://github.com/shivamkanoji
 
 ---
+
+*This project is intended for learning, development and demonstration purposes. Configure and test external services before production use.*
